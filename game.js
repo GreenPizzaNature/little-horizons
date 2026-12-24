@@ -21,8 +21,12 @@ function navigation(){const groups=[['Home','🏠 Home',['Home']],['Courses','�
 
 function polish(){
 const panels=app.querySelectorAll(':scope > .panel');
-if(panels[0]){panels[0].classList.add('student-summary');let p=panels[0].querySelector('p');if(p){let bits=p.textContent.split(' · ');p.replaceChildren(...bits.map(t=>{let span=document.createElement('span');span.textContent=t;return span}))}}
-if(panels.length>1)panels[panels.length-1].classList.add('week-action');
+if(s&&panels[0]){panels[0].classList.add('student-summary');let p=panels[0].querySelector('p');if(p){let bits=p.textContent.split(' · ');p.replaceChildren(...bits.map(t=>{let span=document.createElement('span');span.textContent=t;return span}))}}
+for(const p of panels){if(p.querySelector('button[data-act="advance"],button[data-act="promote"]'))p.classList.add('week-action')}
+for(const b of app.querySelectorAll('button[data-act]')){let a=b.dataset.act;if(['advance','promote','assess','breakrest','breakstudy'].includes(a))b.classList.add('primary-action');if(a.startsWith('plus:')||a.startsWith('minus:')){b.classList.add('step-button');b.setAttribute('aria-label',(a.startsWith('plus:')?'Add one hour to ':'Remove one hour from ')+(get(a.split(':')[1])?.name||'course'))}if(b.textContent.trim().startsWith('✓')){b.classList.add('selected-action');b.setAttribute('aria-pressed','true')}if(a==='restart')b.classList.add('danger-action')}
+const sub=app.querySelector('.subnav');if(sub){const selected=sub.querySelector('.active');if(selected)sub.scrollLeft=Math.max(0,selected.offsetLeft-sub.offsetLeft-12)}
+for(const p of app.querySelectorAll('#cards .panel')){const row=p.querySelector('.row');if(row&&row.querySelector('.step-button'))row.classList.add('course-stepper')}
+
 const nav=app.querySelector('.mainnav');if(nav){for(const b of nav.querySelectorAll('button')){let [icon,...words]=b.textContent.split(' ');b.replaceChildren();let i=document.createElement('span');i.className='nav-icon';i.textContent=icon;let t=document.createElement('span');t.textContent=words.join(' ');b.append(i,t)}}
 const subjectButtons=[...app.querySelectorAll(':scope > button[data-act^="subject:"]')];if(subjectButtons.length){let wrap=document.createElement('div');wrap.className='subject-strip';subjectButtons[0].before(wrap);for(const b of subjectButtons){b.classList.add('subject-'+b.dataset.act.split(':')[1]);b.classList.toggle('active',b.dataset.act==='subject:'+subject&&filter!=='all'||tab==='Courses'&&b.dataset.act==='subject:'+subject);wrap.append(b)}}
 const yearButtons=[...app.querySelectorAll(':scope > button[data-act^="year:"]')];if(yearButtons.length){let wrap=document.createElement('div');wrap.className='year-strip';yearButtons[0].before(wrap);for(const b of yearButtons){b.classList.toggle('active',b.dataset.act==='year:'+year);wrap.append(b)}}
